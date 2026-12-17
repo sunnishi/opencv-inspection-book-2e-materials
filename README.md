@@ -15,11 +15,11 @@
 
 ## 教材ZIPをダウンロードする
 
-**[教材ZIPをダウンロード（約218 MB）](https://github.com/sunnishi/opencv-inspection-book-2e-materials/releases/download/v2.8.0/opencv_inspection_code.zip)**
+**[教材ZIPをダウンロード（約218 MB）](https://github.com/sunnishi/opencv-inspection-book-2e-materials/releases/download/v2.9.0/opencv_inspection_code.zip)**
 
-- 最新の教材：v2.8.0（2026年11月17日）
+- 最新の教材：v2.9.0（2026年12月18日）
 - ファイル名：`opencv_inspection_code.zip`
-- [この版の配布ページ](https://github.com/sunnishi/opencv-inspection-book-2e-materials/releases/tag/v2.8.0)
+- [この版の配布ページ](https://github.com/sunnishi/opencv-inspection-book-2e-materials/releases/tag/v2.9.0)
 
 ダウンロードにGitHubアカウントは不要です。配布ページの「Assets」から取得する場合は、`opencv_inspection_code.zip`を選んでください。自動表示される「Source code (zip)」と「Source code (tar.gz)」には、実習用の写真やコード一式は入っていません。
 
@@ -49,6 +49,13 @@ ZIPを展開し、`inspection.py`、`config.json`、`requirements.txt`、`sample
 | 書き込み式の帳票 | `templates` |
 
 第20章の実写写真160枚、分割表、固定済み設定・モデル、制作時の保存結果もZIPに収録しています。第21章の木材・半導体の画像は、利用条件と容量の都合でZIPに含めていません。`materials_case/README.md`の手順で配布元から取得します（木材は約620 MB、半導体は約140 MB）。書籍本文のEPUB・PDFは配布物に含みません。
+
+## v2.9.0　基板40枚の判定会議
+
+1. ZIP全体を展開し、`opencv_inspection_code` 内の **boards.html** をブラウザーで開きます。写真フォルダーを移動しないでください。保存結果を読む実習にはPython、カメラ、ネット接続は不要です。
+2. 「不一致を保留」にして「共通の見逃し」を選びます。保留は9枚。どちらもOKとした不良5枚がなぜ残るかを考えます。費用は仮の単価による比較です。
+3. 同じフォルダーで `python compare_boards.py` を実行すると、保存記録から4案を再集計します。指定環境を用意し、`python compare_boards.py --replay areas.csv` で部位別方式のみを再実行できます。新しい出力名を使います。面積または判定に差がある場合は終了コード1です。例外で停止したときは出力を集計に使わず、原因を取り除いて再実行します。PatchCoreの再推論は行いません。
+4. `evaluate.py` は列名を product_id,truth,state の3列に限定し、空の評価、空白だけのID、前後の空白を除くと重なるIDを拒否します。先頭のゼロは残します。v2.8.0の配布物は以前のリリースから取得できます。
 
 ## v2.8.0の変更点
 
